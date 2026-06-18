@@ -7,7 +7,7 @@ stages:
 trigger-openshift-pipeline:
   stage: build-and-deploy
   tags:
-    - openshift-local
+    - openshift-cicd
   image: quay.io/openshift/origin-cli:latest
   script:
     - echo "Triggering OpenShift PipelineRun..."
@@ -21,10 +21,8 @@ trigger-openshift-pipeline:
       spec:
         pipelineRef:
           name: app-ci-cd
-        serviceAccountName: pipeline-sa
-        podTemplate:
-          securityContext:
-            runAsUser: 0
+        # SỬ DỤNG ĐÚNG TÀI KHOẢN PIPELINE CỦA OPENSHIFT
+        serviceAccountName: pipeline  
         workspaces:
         - name: shared-workspace
           emptyDir: {}
