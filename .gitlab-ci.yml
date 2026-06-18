@@ -17,7 +17,7 @@ trigger-openshift-pipeline:
       kind: PipelineRun
       metadata:
         generateName: gitlab-triggered-
-        namespace: demo-cicd
+        namespace: crt-22521066-dev
       spec:
         pipelineRef:
           name: app-ci-cd
@@ -34,7 +34,7 @@ trigger-openshift-pipeline:
         - name: git-revision
           value: "$CI_COMMIT_SHA"
         - name: image
-          value: "image-registry.openshift-image-registry.svc:5000/demo-app/myapp:$CI_COMMIT_SHORT_SHA"
+          value: "image-registry.openshift-image-registry.svc:5000/crt-22521066-dev/myapp:$CI_COMMIT_SHORT_SHA"
       EOF
     - echo "Pipeline triggered successfully!"
   rules:

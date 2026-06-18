@@ -29,7 +29,7 @@ spec:
       value: $(params.git-revision)
     - name: image
       value: $(params.image)
-  # 2. Deploy to demo-app
+  # 2. Deploy
   - name: deploy-app
     taskRef:
       resolver: hub
@@ -50,6 +50,22 @@ spec:
       value: |
         #!/usr/bin/env bash
         set -e
-        echo "Updating deployment to use newly built image: $(params.image)"
-        oc set image deployment/myapp myapp=$(params.image) -n demo-app
-        oc rollout status deployment/myapp -n demo-app --timeout=5m
+        NAMESPACE="crt-22521066-dev"
+        IMAGE="$(params.image)"
+        
+        echo "=== Deploying to namespace: ${NAMESPACE} ==="
+        
+        # Kiểm tra deployment đã tồn tại chưa
+        if oc get deployment myapp -n ${NAMESPACE} > /dev/null 2>&1; then
+          echo "Deployment exists → updating image..."
+          oc set image deployment/myapp myapp=${IMAGE} -n ${NAMESPACE}
+        else
+          echo "Deployment not found → creating new deployment..."
+          oc create deployment myapp --image=${IMAGE} -n ${NAMESPACE}
+        fi
+        
+        echo "=== Waiting for rollout... ==="
+        oc rollout status deployment/myapp -n ${NAMESPACE} --timeout=5m
+        
+        echo "=== Done! ==="
+        oc get deployment myapp -n ${NAMESPACE}

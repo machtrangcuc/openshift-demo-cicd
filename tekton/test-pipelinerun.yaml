@@ -1,20 +1,18 @@
 apiVersion: tekton.dev/v1beta1
 kind: PipelineRun
 metadata:
-  generateName: app-ci-cd-run
-  namespace: demo-cicd
+  generateName: app-ci-cd-run-
+  namespace: crt-22521066-dev
 spec:
   pipelineRef:
     name: app-ci-cd
-  serviceAccountName: pipeline-sa
-  podTemplate:
-    securityContext:
-      runAsUser: 0 
+  # QUAN TRỌNG: Sử dụng tài khoản 'pipeline' mặc định của OpenShift (có sẵn đặc quyền bảo mật)
+  serviceAccountName: pipeline  
   workspaces:
   - name: shared-workspace
     emptyDir: {}
   params:
   - name: git-url
-    value: "https://gitlab.com/mkbn/openshift-demo.git"
+    value: "https://github.com/machtrangcuc/openshift-demo-cicd.git"
   - name: image
-    value: "image-registry.openshift-image-registry.svc:5000/demo-app/myapp"
+    value: "image-registry.openshift-image-registry.svc:5000/crt-22521066-dev/demo-app-cicd"

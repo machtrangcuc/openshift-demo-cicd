@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: gitlab-runner
-  namespace: demo-cicd
+  namespace: crt-22521066-dev
 spec:
   replicas: 1
   selector:
@@ -27,7 +27,7 @@ spec:
               --url "https://gitlab.com/" \
               --token "$RUNNER_TOKEN" \
               --executor "kubernetes" \
-              --kubernetes-namespace "demo-cicd" \
+              --kubernetes-namespace "crt-22521066-dev" \
               --kubernetes-service-account "gitlab-runner-sa"
               --env "HOME=/tmp"
             
@@ -35,7 +35,7 @@ spec:
             gitlab-runner run --config /etc/gitlab-runner/config.toml
         env:
         - name: RUNNER_TOKEN
-          value: "glrt-DHg5Ebu9CKrYPqGIctsUT2M6MQpvOjEKcDoxYnowNmQKdDozCnU6NWNuYWgc.01.1o1grn0qk" # <-- paste your token here!
+          value: "glrt-D5FgkvfXq50cDUHnDRx14GM6MQpvOjEKcDoxZHBqaDIKdDozCnU6bmZjbTcc.01.1o0w34dv1" # <-- paste your token here!
         - name: HOME
           value: "/tmp"
         volumeMounts:
